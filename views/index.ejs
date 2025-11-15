@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email-app</title>
+</head>
+<body>
+    <form id="otpForm">
+  <input type="email" id="emailOtp" name="email" placeholder="Masukkan email" required />
+  <button type="submit">Kirim OTP</button>
+</form>
+
+<script>
+const form = document.getElementById("otpForm");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault(); 
+  const email = document.getElementById("emailOtp").value;
+
+  const response = await fetch("/send-email", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email })
+  });
+
+  const data = await response.json();
+  console.log(data);
+});
+</script>
+
+</body>
+</html>
